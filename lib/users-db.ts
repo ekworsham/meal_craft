@@ -1,9 +1,10 @@
+// lib/users-db.ts
 import { neon } from "@neondatabase/serverless";
 
 const sql = neon(process.env.DATABASE_URL!);
 
 export type User = {
-  id: string;
+  id: number;
   name: string;
   email: string;
   passwordHash: string;
@@ -15,7 +16,7 @@ export async function getUserByEmail(
     try {
         const rows = await sql`
             SELECT
-            id::text AS id,
+            id,
             name,
             email,
             password_hash AS "passwordHash"

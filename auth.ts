@@ -25,7 +25,7 @@ export const { auth, signIn, signOut, handlers, } = NextAuth({
         if (!passwordsMatch) return null;
 
        return {
-          id: user.id,
+          id: String(user.id),
           name: user.name,
           email: user.email,
         };

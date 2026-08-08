@@ -13,7 +13,7 @@ export default async function RecipePage({ params }: PageProps) {
   const recipe = await getRecipeById(Number(id));
 
   if (!recipe) {
-    return <h1>Recipe not found.</h1>;
+    return <p>Recipe not found.</p>;
   }
 
   return (

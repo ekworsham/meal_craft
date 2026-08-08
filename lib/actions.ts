@@ -7,6 +7,7 @@ import { auth, signIn, signOut } from '@/auth';
 import { AuthError } from 'next-auth';
 import bcrypt from 'bcryptjs';
 import { neon } from '@neondatabase/serverless';
+import { getUserByEmail } from '@/lib/users-db';
 
 import {
   addRecipes,
@@ -19,11 +20,11 @@ const sql = neon(process.env.DATABASE_URL!);
 async function requireAuthenticatedUser() {
   const session = await auth();
 
-  if (!session?.user) {
+  if (!session?.user?.email) {
     return null;
   }
 
-  return session.user;
+  return await getUserByEmail(session.user.email);
 }
 
 export async function authenticate(
@@ -138,7 +139,7 @@ export async function createRecipe(formData: FormData) {
     throw new Error('Invalid recipe data.');
   }
 
-  await addRecipes(validatedFields.data);
+  await addRecipes(validatedFields.data, Number(user.id));
 
   revalidatePath('/recipes');
   redirect('/recipes');
