@@ -32,6 +32,13 @@ export default function NavLinks({ session }: NavLinksProps) {
         </Link>
       </li>
 
+      <Link
+        href="/profile"
+        className="flex items-center gap-6 text-sm font-medium"
+      >
+        Profile
+      </Link>
+
       {session ? (
         <li>
           <form action={logout}>

@@ -17,6 +17,7 @@ export default function Header({ session }: HeaderProps) {
   return (
     <header className="bg-primary text-white shadow-md border-b border-white/10">
       <div className="page-container flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
+        
         <div>
           <h1 className="text-3xl font-bold text-white">
             Meal<span className="text-accent">Craft</span>
@@ -29,14 +30,16 @@ export default function Header({ session }: HeaderProps) {
           <p className="text-xs text-slate-300 mt-1">
             {today}
           </p>
+
           {session?.user?.name && (
-            <p className="mt-2 text-sm text-accent front-medium">
-              Welcome, {session.user.name}!
+            <p className="mt-2 text-sm text-accent font-medium">
+              Welcome {session.user.name}
             </p>
           )}
         </div>
 
         <NavLinks session={session} />
+
       </div>
     </header>
   );

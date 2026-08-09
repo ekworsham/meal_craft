@@ -1,19 +1,27 @@
+import { auth } from "@/auth";
+import { getUserByEmail } from "@/lib/users-db";
 import ProfileCard from "@/components/ProfileCard";
 import ProfileForm from "@/components/ProfileForm";
-import { logout } from "@/lib/actions";
 
-export default function MyProfilePage() {
-  // Temporary placeholder data
-  // Replace with database/API data later
-  const user = {
-    firstName: "Michael",
-    lastName: "Rosser",
-    email: "michael@example.com",
-    username: "mrosser",
-  };
+
+export default async function MyProfilePage() {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    return <p>You must be signed in to view your profile.</p>;
+  }
+
+  const user = await getUserByEmail(session.user.email);
+
+  if (!user) {
+    return <p>User profile not found.</p>;
+  }
+
+  const firstName = user.firstName;
+  const lastName = user.lastName;
 
   return (
-    <div className="page-container py-10">
+    <main className="mx-auto max-w-6xl px-6 py-8">
       <div className="mb-8">
         <h1 className="text-4xl font-bold text-[#003566]">
           My Profile
@@ -26,30 +34,17 @@ export default function MyProfilePage() {
 
       <div className="grid gap-8 lg:grid-cols-2">
         <ProfileCard
-          firstName={user.firstName}
-          lastName={user.lastName}
+          firstName={firstName}
+          lastName={lastName}
           email={user.email}
-          username={user.username}
         />
 
         <ProfileForm
-          initialFirstName={user.firstName}
-          initialLastName={user.lastName}
+          initialFirstName={firstName}
+          initialLastName={lastName}
           initialEmail={user.email}
-          initialUsername={user.username}
         />
       </div>
-      <div className="mt-8 flex justify-end">
-        <form action={logout}>
-          <button
-            type="submit"
-            className="rounded-lg bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700"
-          >
-            Sign Out
-          </button>
-        </form>
-    </div>
-
-    </div> 
+    </main>
   );
 }

@@ -7,12 +7,12 @@ import { auth, signIn, signOut } from '@/auth';
 import { AuthError } from 'next-auth';
 import bcrypt from 'bcryptjs';
 import { neon } from '@neondatabase/serverless';
-import { getUserByEmail } from '@/lib/users-db';
+import { getUserByEmail, updateUserProfile,  } from '@/lib/users-db';
 
 import {
-  addRecipes,
   updateRecipe,
   deleteRecipe,
+  addRecipes,
 } from '@/lib/recipe-db';
 
 const sql = neon(process.env.DATABASE_URL!);
@@ -58,7 +58,8 @@ export async function logout() {
 }
 
 const CreateUserSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required.'),
+  firstName: z.string().trim().min(1, 'First name is required.'),
+  lastName: z.string().trim().min(1, 'Last name is required.'),
   email: z.string().trim().email('Enter a valid email address.'),
   password: z
     .string()
@@ -82,7 +83,8 @@ export async function createUser(
     );
   }
 
-  const { name, email, password } = validatedFields.data;
+const { firstName, lastName, email, password } =
+  validatedFields.data;
 
   try {
     const existingUsers = await sql`
@@ -99,14 +101,109 @@ export async function createUser(
     const passwordHash = await bcrypt.hash(password, 10);
 
     await sql`
-      INSERT INTO users (name, email, password_hash)
-      VALUES (${name}, ${email.toLowerCase()}, ${passwordHash})
+      INSERT INTO users (
+        first_name,
+        last_name,
+        email,
+        password_hash
+      )
+      VALUES (
+        ${firstName},
+        ${lastName},
+        ${email.toLowerCase()},
+        ${passwordHash}
+      )
     `;
 
     return 'Account created successfully. You can now sign in.';
   } catch (error) {
     console.error('Failed to create account:', error);
     return 'Unable to create your account. Please try again.';
+  }
+}
+
+const ProfileSchema = z.object({
+  firstName: z
+    .string()
+    .trim()
+    .min(1, 'First name is required.'),
+
+  lastName: z
+    .string()
+    .trim()
+    .min(1, 'Last name is required.'),
+
+  email: z
+    .string()
+    .trim()
+    .email('Enter a valid email address.'),
+
+  password: z
+    .string()
+    .optional(),
+});
+
+export async function updateProfile(
+  prevState: string | undefined,
+  formData: FormData
+): Promise<string | undefined> {
+  void prevState;
+
+  const user = await requireAuthenticatedUser();
+
+  if (!user) {
+    return 'You must be signed in to update your profile.';
+  }
+
+  const validatedFields = ProfileSchema.safeParse({
+    firstName: formData.get('firstName'),
+    lastName: formData.get('lastName'),
+    email: formData.get('email'),
+    password: formData.get('password') || undefined,
+  });
+
+  if (!validatedFields.success) {
+    return (
+      validatedFields.error.issues[0]?.message ??
+      'Invalid profile information.'
+    );
+  }
+
+  const {
+    firstName,
+    lastName,
+    email,
+    password,
+  } = validatedFields.data;
+
+  try {
+    const existingUser = await getUserByEmail(email);
+
+    if (existingUser && existingUser.id !== user.id) {
+      return 'An account with this email already exists.';
+    }
+
+    let passwordHash: string | undefined;
+
+    if (password) {
+      if (password.length < 6) {
+        return 'Password must contain at least 6 characters.';
+      }
+
+      passwordHash = await bcrypt.hash(password, 10);
+    }
+
+    await updateUserProfile(user.id, {
+      firstName,
+      lastName,
+      email,
+      password: passwordHash,
+    });
+
+    return 'Profile updated successfully.';
+  } catch (error) {
+    console.error('Failed to update profile:', error);
+    return 'Unable to update your profile. Please try again.';
   }
 }
 
@@ -139,7 +236,7 @@ export async function createRecipe(formData: FormData) {
     throw new Error('Invalid recipe data.');
   }
 
-  await addRecipes(validatedFields.data, Number(user.id));
+  await addRecipes(validatedFields.data, user.id);
 
   revalidatePath('/recipes');
   redirect('/recipes');

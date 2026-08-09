@@ -25,10 +25,10 @@ export const { auth, signIn, signOut, handlers, } = NextAuth({
         if (!passwordsMatch) return null;
 
        return {
-          id: String(user.id),
-          name: user.name,
-          email: user.email,
-        };
+        id: String(user.id),
+        name: user.firstName,
+        email: user.email,
+      };
       },
     }),
   ],

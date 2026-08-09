@@ -118,10 +118,19 @@ export function LoginForm() {
             </label>
 
             <input
-              id="register-name"
-              name="name"
+              id="register-firstName"
+              name="firstName"
               type="text"
-              autoComplete="name"
+              autoComplete="firstName"
+              required
+              className="w-full rounded-lg border border-gray-300 p-3 focus:border-[#0077B6] focus:outline-none"
+            />
+
+            <input
+              id="register-lastName"
+              name="lastName"
+              type="text"
+              autoComplete="lastName"
               required
               className="w-full rounded-lg border border-gray-300 p-3 focus:border-[#0077B6] focus:outline-none"
             />

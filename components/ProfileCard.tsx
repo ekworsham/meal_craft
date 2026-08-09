@@ -2,14 +2,12 @@ type ProfileCardProps = {
   firstName: string;
   lastName: string;
   email: string;
-  username: string;
 };
 
 export default function ProfileCard({
   firstName,
   lastName,
   email,
-  username,
 }: ProfileCardProps) {
   return (
     <div className="card p-6">
@@ -31,11 +29,6 @@ export default function ProfileCard({
         <p>
           <span className="font-semibold">Email:</span>{" "}
           {email}
-        </p>
-
-        <p>
-          <span className="font-semibold">Username:</span>{" "}
-          {username}
         </p>
       </div>
     </div>
