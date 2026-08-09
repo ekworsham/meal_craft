@@ -85,7 +85,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={isLoginPending}
-            className="w-full rounded-lg bg-[#F77F00] px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-lg bg-green-800 px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
           >
             {isLoginPending ? "Signing In..." : "Sign In"}
           </button>
@@ -206,7 +206,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={isRegisterPending}
-            className="w-full rounded-lg bg-[#0077B6] px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-lg bg-green-800 px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
           >
             {isRegisterPending
               ? "Creating Account..."

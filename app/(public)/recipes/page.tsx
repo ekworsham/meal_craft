@@ -34,14 +34,14 @@ export default async function RecipesPage() {
           {isLoggedIn ? (
             <Link
               href="/recipes/new"
-              className="px-4 py-3 rounded-md bg-blue-600 text-white"
+              className="px-4 py-3 rounded-md bg-slate-600 text-white"
             >
               Add Recipe
             </Link>
           ) : (
             <Link
               href="/login"
-              className="px-4 py-3 rounded-md bg-blue-600 text-white"
+              className="px-4 py-3 rounded-md bg-slate-600 text-white"
             >
               Add Recipe
             </Link>
@@ -81,14 +81,14 @@ export default async function RecipesPage() {
               {isLoggedIn ? (
                 <Link
                   href={`/recipes/${recipe.id}/edit`}
-                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white md:w-24"
+                  className="w-full rounded bg-gray-600 px-4 py-2 text-center text-white md:w-24"
                 >
                   Edit
                 </Link>
               ) : (
                 <Link
                   href="/login"
-                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white md:w-24"
+                  className="w-full rounded bg-gray-600 px-4 py-2 text-center text-white md:w-24"
                 >
                   Edit
                 </Link>

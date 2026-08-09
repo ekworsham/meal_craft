@@ -7,7 +7,7 @@ import { auth, signIn, signOut } from '@/auth';
 import { AuthError } from 'next-auth';
 import bcrypt from 'bcryptjs';
 import { neon } from '@neondatabase/serverless';
-import { getUserByEmail, updateUserProfile,  } from '@/lib/users-db';
+import { getUserByEmail, getUserById, updateUserProfile, deleteUser } from '@/lib/users-db';
 
 import {
   updateRecipe,
@@ -282,4 +282,22 @@ export async function removeRecipe(
   revalidatePath("/recipes");
 
   return "Recipe deleted successfully.";
+}
+
+export async function removeUser(
+  prevState: string | undefined
+): Promise<string | undefined> {
+  void prevState;
+
+  const user = await requireAuthenticatedUser();
+
+  if (!user) {
+    return "You must be signed in to delete a user.";
+  }
+
+  await deleteUser(user.id);
+
+  await signOut({
+    redirectTo: "/",
+  });
 }
