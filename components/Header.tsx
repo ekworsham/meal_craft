@@ -1,4 +1,5 @@
 import type { Session } from "next-auth";
+import Logo from "./logo";
 
 import NavLinks from "./NavLinks";
 
@@ -19,8 +20,9 @@ export default function Header({ session }: HeaderProps) {
       <div className="page-container flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
         
         <div>
+          <Logo />
           <h1 className="text-3xl font-bold text-white">
-            Meal<span className="text-accent">Craft</span>
+            Meal<span className="text-[#ffa900]">Craft</span>
           </h1>
 
           <p className="text-sm text-slate-200">
