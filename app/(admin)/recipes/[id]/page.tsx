@@ -10,10 +10,19 @@ type PageProps = {
 export default async function RecipePage({ params }: PageProps) {
   const { id } = await params;
 
-  const recipe = await getRecipeById(Number(id));
+  console.log("RECIPE ID FROM URL:", id);
+  console.log("RECIPE ID AS NUMBER:", Number(id));
+
+  const recipeId = Number(id);
+
+  if (!Number.isInteger(recipeId)) {
+    return <p>Invalid recipe ID.</p>;
+  }
+
+  const recipe = await getRecipeById(recipeId);
 
   if (!recipe) {
-    return <h1>Recipe not found.</h1>;
+    return <p>Recipe not found.</p>;
   }
 
   return (

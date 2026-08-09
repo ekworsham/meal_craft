@@ -1,3 +1,4 @@
+// app/(pubic)/recipes/page.ts
 import Link from "next/link";
 import { auth } from "@/auth";
 import { getRecipes } from "@/lib/recipe-db";
@@ -10,24 +11,39 @@ export default async function RecipesPage() {
 
   return (
     <main className="max-w-4xl mx-auto p-8">
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-4xl font-bold">Recipes</h1>
+      <div className="flex flex-wrap items-center gap-3 mb-6">
+        <h1 className="text-4xl font-bold mr-auto">Recipes</h1>
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2">
+          {isLoggedIn ? (
+            <Link
+              href="/recipes/myRecipes"
+              className="px-4 py-3 rounded-md bg-slate-600 text-white"
+            >
+              My Recipes
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className="px-4 py-3 rounded-md bg-slate-600 text-white"
+            >
+              My Recipes
+            </Link>
+          )}
 
           {isLoggedIn ? (
             <Link
               href="/recipes/new"
-              className="bg-blue-300 !text-black font-bold px-4 py-2 rounded hover:bg-blue-700 hover:!text-white"
+              className="px-4 py-3 rounded-md bg-blue-600 text-white"
             >
               Add Recipe
             </Link>
           ) : (
             <Link
               href="/login"
-                className="bg-blue-300 !text-black font-bold px-4 py-2 rounded hover:bg-blue-700 hover:!text-white"
+              className="px-4 py-3 rounded-md bg-blue-600 text-white"
             >
-              Sign in to Add Recipe
+              Add Recipe
             </Link>
           )}
         </div>
@@ -39,12 +55,11 @@ export default async function RecipesPage() {
         </p>
       ) : null}
 
-      <div className="space-y-6">
+      <div className="flex flex-col gap-2">
         {recipes.map((recipe) => (
-          <div
-            key={recipe.id}
-            className="border rounded-lg shadow p-6 bg-white"
-          >
+
+
+          <div key={recipe.id} className="border rounded-lg shadow p-6 bg-white">
             <h2 className="text-2xl font-semibold mb-2">
               {recipe.title}
             </h2>
@@ -53,30 +68,33 @@ export default async function RecipesPage() {
               {recipe.instructions}
             </p>
 
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-2 md:flex-row">
+              {/* View */}
               <Link
                 href={`/recipes/${recipe.id}`}
-                className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-blue-100 transition-colors duration-200  disabled:opacity-50"
+                className="w-full rounded bg-gray-600 px-4 py-2 text-center text-white md:w-24"
               >
                 View
               </Link>
 
+              {/* Edit */}
               {isLoggedIn ? (
                 <Link
                   href={`/recipes/${recipe.id}/edit`}
-                  className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-yellow-500 transition-colors duration-200  disabled:opacity-50"
+                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white md:w-24"
                 >
                   Edit
                 </Link>
               ) : (
                 <Link
                   href="/login"
-                  className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-yellow-500 transition-colors duration-200  disabled:opacity-50"
+                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white md:w-24"
                 >
-                  Sign in to Edit
+                  Edit
                 </Link>
               )}
 
+              {/* Delete */}
               <DeleteRecipeButton id={recipe.id} />
             </div>
           </div>

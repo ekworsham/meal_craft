@@ -51,7 +51,7 @@ export async function getRecipeById(
 }
 
 export async function addRecipes(
-  data: Omit<MyRecipes, 'id'>
+  data: Omit<MyRecipes, 'id'>, userId: number
 ): Promise<MyRecipes> {
   const rows = await sql`
       INSERT INTO recipes (
@@ -62,7 +62,7 @@ export async function addRecipes(
     VALUES (
       ${data.title},
       ${data.instructions},
-      1
+      ${userId}
     )
     RETURNING
         id,
@@ -91,6 +91,21 @@ export async function updateRecipe(
   `;
 
   return (rows[0] as MyRecipes) ?? null;
+}
+export async function getRecipesByUserId(
+  userId: number
+): Promise<MyRecipes[]> {
+  const rows = await sql`
+    SELECT
+      id,
+      title AS "title",
+      instructions AS "instructions"
+    FROM recipes
+    WHERE userid = ${userId}
+    ORDER BY id DESC
+  `;
+
+  return rows as unknown as MyRecipes[];
 }
 
 export async function deleteRecipe(id: number): Promise<void> {
