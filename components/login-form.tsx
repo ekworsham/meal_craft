@@ -111,10 +111,10 @@ export function LoginForm() {
         <form action={registerAction} className="space-y-5">
           <div>
             <label
-              htmlFor="register-name"
+              htmlFor="register-firstName"
               className="mb-2 block font-semibold"
             >
-              Full Name
+              First Name
             </label>
 
             <input
@@ -125,6 +125,15 @@ export function LoginForm() {
               required
               className="w-full rounded-lg border border-gray-300 p-3 focus:border-[#0077B6] focus:outline-none"
             />
+          </div>
+
+        <div>
+            <label
+              htmlFor="register-lastName"
+              className="mb-2 block font-semibold"
+            >
+              Last Name
+            </label>
 
             <input
               id="register-lastName"

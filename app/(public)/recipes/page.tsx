@@ -68,11 +68,11 @@ export default async function RecipesPage() {
               {recipe.instructions}
             </p>
 
-            <div className="flex w-full flex-col gap-2">
+            <div className="flex flex-col gap-2 md:flex-row">
               {/* View */}
               <Link
                 href={`/recipes/${recipe.id}`}
-                className="w-full rounded bg-gray-600 px-4 py-2 text-center text-white"
+                className="w-full rounded bg-gray-600 px-4 py-2 text-center text-white md:w-24"
               >
                 View
               </Link>
@@ -81,14 +81,14 @@ export default async function RecipesPage() {
               {isLoggedIn ? (
                 <Link
                   href={`/recipes/${recipe.id}/edit`}
-                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white"
+                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white md:w-24"
                 >
                   Edit
                 </Link>
               ) : (
                 <Link
                   href="/login"
-                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white"
+                  className="w-full rounded bg-yellow-500 px-4 py-2 text-center text-white md:w-24"
                 >
                   Edit
                 </Link>

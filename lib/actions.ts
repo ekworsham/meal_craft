@@ -71,7 +71,8 @@ export async function createUser(
   formData: FormData
 ): Promise<string> {
   const validatedFields = CreateUserSchema.safeParse({
-    name: formData.get('name'),
+    firstName: formData.get('firstName'),
+    lastName: formData.get('lastName'),
     email: formData.get('email'),
     password: formData.get('password'),
   });
