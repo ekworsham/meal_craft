@@ -85,3 +85,33 @@ export async function updateUserProfile(
     throw new Error("Failed to update user profile.");
   }
 }
+
+export async function deleteUser(id: number): Promise<void> {
+  await sql`
+    DELETE FROM users
+    WHERE id = ${id};
+  `;
+}
+
+export async function getUserById(
+  id: number
+): Promise<User | null> {
+  try {
+    const rows = await sql`
+      SELECT
+        id,
+        COALESCE(first_name, '') AS "firstName",
+        COALESCE(last_name, '') AS "lastName",
+        email,
+        password_hash AS "passwordHash"
+      FROM users
+      WHERE id = ${id}
+      LIMIT 1
+    `;
+
+    return (rows[0] as User | undefined) ?? null;
+  } catch (error) {
+    console.error("Failed to fetch user:", error);
+    throw new Error("Failed to fetch user.");
+  }
+}

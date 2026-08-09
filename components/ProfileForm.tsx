@@ -2,6 +2,7 @@
 
 import { updateProfile } from "@/lib/actions";
 import { useActionState, useState } from "react";
+import  DeleteUserButton  from "@/components/DeleteUserButton"
 
 type ProfileFormProps = {
   initialFirstName?: string;
@@ -108,10 +109,12 @@ export default function ProfileForm({
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-[#F77F00] px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+          className="rounded-lg bg-green-800 px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
         >
           {isPending ? "Saving..." : "Save Profile"}
         </button>
+
+        
 
         {message && (
           <p
@@ -126,6 +129,20 @@ export default function ProfileForm({
           </p>
         )}
       </form>
+ <div className="mt-8 rounded-lg border border-red-800 bg-red-50 p-6">
+  <h3 className="text-lg font-bold text-gray-900">
+    Danger Zone
+  </h3>
+
+  <p className="mt-2 text-sm text-gray-800">
+    Permanently delete your account and all associated data.
+  </p>
+
+  <div className="mt-4">
+    <DeleteUserButton />
+  </div>
+</div>
+
     </div>
   );
 }

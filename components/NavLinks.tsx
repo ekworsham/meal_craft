@@ -15,8 +15,8 @@ export default function NavLinks({ session }: NavLinksProps) {
 
   const linkClass = (href: string) =>
     pathname === href
-      ? "text-[orange] font-semibold"
-      : "text-white hover:text-[orange]";
+      ? "text-orange-300 font-semibold"
+      : "text-white hover:text-orange-300";
 
   return (
     <ul className="flex items-center gap-6 text-sm font-medium">
@@ -34,8 +34,7 @@ export default function NavLinks({ session }: NavLinksProps) {
 
       <Link
         href="/profile"
-        className="flex items-center gap-6 text-sm font-medium"
-      >
+        className={linkClass("/profile")}>
         Profile
       </Link>
 

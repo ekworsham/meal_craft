@@ -27,7 +27,7 @@ export default async function MyProfilePage() {
           My Profile
         </h1>
 
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 text-red-800">
           View and manage your MealCraft account information.
         </p>
       </div>
